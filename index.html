@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infinitty Academia – Supere Seus Limites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700;800;900&family=Barlow+Condensed:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ══════════════════════════════════════
+       RESET & VARIABLES
+    ══════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --blue:       #1a1aff;
+      --blue-mid:   #1212c9;
+      --blue-dark:  #0a0a6e;
+      --electric:   #3d5afe;
+      --neon:       #00c2ff;
+      --white:      #ffffff;
+      --light:      #e0e4ff;
+      --grey:       #9aa3c8;
+      --dark:       #04040f;
+      --dark2:      #070720;
+      --card:       rgba(255,255,255,0.04);
+      --card-b:     rgba(255,255,255,0.09);
+    }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--dark);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+ 
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 4px; }
+ 
+    /* ══════════════════════════════════════
+       NAVBAR
+    ══════════════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      height: 70px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6%;
+      background: rgba(4,4,15,0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+ 
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .logo-circle {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--neon));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', cursive;
+      font-size: 15px; color: #fff; letter-spacing: 1px;
+      box-shadow: 0 0 16px rgba(0,194,255,0.5);
+    }
+    .logo-text {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 20px; letter-spacing: 3px; color: #fff;
+    }
+    .logo-text span {
+      background: linear-gradient(90deg, var(--blue), var(--neon));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+ 
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      font-size: 12px; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--grey);
+      text-decoration: none; transition: color .2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 2px; background: var(--neon);
+      transform: scaleX(0); transition: transform .25s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover::after { transform: scaleX(1); }
+ 
+    .nav-btn {
+      background: linear-gradient(135deg, var(--blue), var(--electric));
+      color: #fff; text-decoration: none;
+      padding: 10px 22px; border-radius: 4px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+      box-shadow: 0 4px 20px rgba(26,26,255,0.35);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .nav-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(26,26,255,0.55); }
+ 
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; background: none; border: none;
+    }
+    .hamburger span {
+      display: block; width: 25px; height: 2px;
+      background: #fff; border-radius: 2px; transition: .3s;
+    }
+ 
+    /* Mobile menu */
+    .mob-menu {
+      display: none; position: fixed; inset: 0; z-index: 998;
+      background: rgba(4,4,15,0.97); backdrop-filter: blur(24px);
+      flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+    }
+    .mob-menu.open { display: flex; }
+    .mob-menu a {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 44px; letter-spacing: 3px;
+      color: #fff; text-decoration: none; transition: color .2s;
+    }
+    .mob-menu a:hover { color: var(--neon); }
+    .mob-close {
+      position: absolute; top: 22px; right: 24px;
+      font-size: 36px; color: var(--grey); cursor: pointer;
+      background: none; border: none; color: var(--grey);
+    }
+ 
+    /* ══════════════════════════════════════
+       HERO
+    ══════════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 6% 80px;
+      position: relative; overflow: hidden;
+    }
+ 
+    /* Animated background */
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 65% 70% at 75% 50%, rgba(26,26,255,0.22) 0%, transparent 65%),
+        radial-gradient(ellipse 45% 50% at 15% 85%, rgba(0,194,255,0.1) 0%, transparent 60%),
+        linear-gradient(165deg, #04040f 0%, #090940 55%, #04040f 100%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(26,26,255,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26,26,255,0.06) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at 50% 50%, black 20%, transparent 75%);
+    }
+    .hero-orb {
+      position: absolute; border-radius: 50%;
+      animation: orbFloat 8s ease-in-out infinite; pointer-events: none;
+    }
+    .hero-orb-1 {
+      width: 500px; height: 500px;
+      right: -100px; top: 50%; transform: translateY(-50%);
+      background: radial-gradient(circle, rgba(26,26,255,0.18) 0%, transparent 70%);
+    }
+    .hero-orb-2 {
+      width: 300px; height: 300px;
+      left: 10%; bottom: 5%;
+      background: radial-gradient(circle, rgba(0,194,255,0.1) 0%, transparent 70%);
+      animation-delay: 3s;
+    }
+    @keyframes orbFloat {
+      0%,100% { transform: translateY(-50%) scale(1); }
+      50% { transform: translateY(-53%) scale(1.04); }
+    }
+ 
+    .hero-content { position: relative; z-index: 1; max-width: 680px; }
+ 
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,194,255,0.08);
+      border: 1px solid rgba(0,194,255,0.28);
+      padding: 6px 16px; border-radius: 100px;
+      font-size: 11px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--neon); margin-bottom: 24px;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--neon);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.35;transform:scale(1.5)} }
+ 
+    .hero h1 {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(68px, 10vw, 118px);
+      line-height: .88; letter-spacing: 3px;
+      margin-bottom: 28px;
+    }
+    .h1-white { display: block; color: #fff; }
+    .h1-blue {
+      display: block;
+      background: linear-gradient(90deg, var(--blue), var(--neon));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+ 
+    .hero p {
+      font-size: 18px; line-height: 1.65; color: var(--grey);
+      max-width: 480px; margin-bottom: 44px;
+      font-weight: 500;
+    }
+ 
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 64px; }
+ 
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--electric));
+      color: #fff; text-decoration: none;
+      padding: 16px 36px; border-radius: 5px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 17px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+      box-shadow: 0 6px 28px rgba(26,26,255,0.45);
+      transition: transform .15s, box-shadow .15s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 38px rgba(26,26,255,0.6); }
+ 
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid rgba(255,255,255,0.2);
+      color: #fff; text-decoration: none;
+      padding: 14px 32px; border-radius: 5px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 17px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-secondary:hover { border-color: var(--neon); background: rgba(0,194,255,0.07); }
+ 
+    .hero-stats { display: flex; gap: 52px; flex-wrap: wrap; }
+    .stat { display: flex; flex-direction: column; gap: 3px; }
+    .stat-num {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 52px; line-height: 1;
+      background: linear-gradient(90deg, #fff, var(--neon));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-lbl {
+      font-size: 11px; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--grey);
+    }
+ 
+    /* ══════════════════════════════════════
+       SECTION COMMONS
+    ══════════════════════════════════════ */
+    section { padding: 96px 6%; }
+ 
+    .sec-label {
+      font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--neon); margin-bottom: 10px;
+    }
+    .sec-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(40px, 5.5vw, 74px);
+      line-height: .95; letter-spacing: 2px; margin-bottom: 14px;
+    }
+    .sec-sub {
+      font-size: 17px; color: var(--grey); line-height: 1.65;
+      max-width: 500px; font-weight: 500;
+    }
+ 
+    .divider {
+      height: 1px; border: none;
+      background: linear-gradient(90deg, transparent, rgba(26,26,255,0.5), rgba(0,194,255,0.3), transparent);
+    }
+ 
+    /* ══════════════════════════════════════
+       ABOUT
+    ══════════════════════════════════════ */
+    #sobre { background: linear-gradient(180deg, var(--dark) 0%, var(--dark2) 100%); }
+ 
+    .sobre-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: center; margin-top: 0;
+    }
+    .sobre-text .sec-sub { max-width: 100%; margin-bottom: 36px; }
+ 
+    .features { display: flex; flex-direction: column; gap: 16px; }
+    .feat-item {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 20px 22px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--card-b);
+      transition: border-color .2s, transform .2s;
+    }
+    .feat-item:hover { border-color: rgba(26,26,255,0.45); transform: translateX(5px); }
+    .feat-icon {
+      width: 44px; height: 44px; flex-shrink: 0; border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue), var(--electric));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; box-shadow: 0 4px 14px rgba(26,26,255,0.4);
+    }
+    .feat-info h4 { font-size: 15px; font-weight: 800; margin-bottom: 4px; letter-spacing: .3px; }
+    .feat-info p { font-size: 13.5px; color: var(--grey); line-height: 1.55; }
+ 
+    .sobre-visual { display: flex; flex-direction: column; gap: 20px; }
+    .visual-card {
+      border-radius: 14px; padding: 36px;
+      background: linear-gradient(135deg, rgba(26,26,255,0.2), rgba(0,194,255,0.07));
+      border: 1px solid rgba(26,26,255,0.28);
+      text-align: center;
+      box-shadow: 0 16px 50px rgba(26,26,255,0.18);
+    }
+    .visual-card .big {
+      font-family: 'Bebas Neue', cursive; font-size: 88px; line-height: 1;
+      background: linear-gradient(90deg, var(--blue), var(--neon));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .visual-card p { color: var(--grey); font-weight: 600; font-size: 15px; margin-top: 4px; }
+    .visual-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .mini-card {
+      border-radius: 10px; padding: 24px 20px; text-align: center;
+      background: var(--card); border: 1px solid var(--card-b);
+    }
+    .mini-card .n {
+      font-family: 'Bebas Neue', cursive; font-size: 42px; line-height: 1;
+      background: linear-gradient(90deg, var(--white), var(--neon));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .mini-card p { font-size: 12px; color: var(--grey); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+ 
+    /* ══════════════════════════════════════
+       HORÁRIOS
+    ══════════════════════════════════════ */
+    #horarios {
+      background: var(--dark2);
+      position: relative; overflow: hidden;
+    }
+    #horarios::before {
+      content: '';
+      position: absolute; top: -150px; right: -150px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(26,26,255,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+ 
+    .horarios-header { margin-bottom: 52px; }
+    .hor-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; position: relative; z-index: 1; }
+ 
+    .hor-card {
+      border-radius: 12px; padding: 36px 28px; text-align: center;
+      background: var(--card); border: 1px solid var(--card-b);
+      position: relative; overflow: hidden;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .hor-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--neon));
+    }
+    .hor-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(26,26,255,0.45);
+      box-shadow: 0 18px 50px rgba(26,26,255,0.22);
+    }
+    .hor-icon { font-size: 42px; margin-bottom: 18px; }
+    .hor-day {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 19px; font-weight: 800; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--neon); margin-bottom: 14px;
+    }
+    .hor-time {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 38px; letter-spacing: 2px; line-height: 1.15;
+    }
+    .hor-note { font-size: 13px; color: var(--grey); margin-top: 8px; font-weight: 600; }
+ 
+    /* ══════════════════════════════════════
+       PLANOS
+    ══════════════════════════════════════ */
+    #planos {
+      background: linear-gradient(180deg, var(--dark2) 0%, var(--dark) 100%);
+      position: relative; overflow: hidden;
+    }
+    #planos::after {
+      content: '';
+      position: absolute; bottom: -200px; left: 50%; transform: translateX(-50%);
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(26,26,255,0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+ 
+    .planos-header { text-align: center; margin-bottom: 60px; }
+    .planos-header .sec-sub { margin: 0 auto; text-align: center; }
+ 
+    .planos-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; position: relative; z-index: 1; }
+    .planos-row-2 { margin-top: 22px; }
+ 
+    .plano {
+      border-radius: 14px; padding: 34px 28px;
+      background: var(--card); border: 1px solid var(--card-b);
+      display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .plano:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 56px rgba(26,26,255,0.22);
+    }
+    .plano.featured {
+      border-color: rgba(26,26,255,0.55);
+      background: linear-gradient(155deg, rgba(26,26,255,0.16), rgba(0,194,255,0.05));
+      box-shadow: 0 8px 40px rgba(26,26,255,0.22);
+    }
+    .plano.featured:hover { box-shadow: 0 24px 64px rgba(26,26,255,0.42); }
+    .plano-badge {
+      position: absolute; top: 18px; right: 18px;
+      background: linear-gradient(90deg, var(--blue), var(--neon));
+      font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 100px; color: #fff;
+    }
+ 
+    .plano-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 18px;
+    }
+    .plano-price { display: flex; align-items: flex-end; gap: 2px; margin-bottom: 6px; }
+    .p-cifra { font-size: 20px; font-weight: 900; color: var(--grey); line-height: 1.7; }
+    .p-valor {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 66px; line-height: 1;
+      background: linear-gradient(90deg, #fff, var(--light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .p-dec { font-size: 26px; font-weight: 900; color: var(--grey); line-height: 2.4; }
+    .plano-period { font-size: 13px; color: var(--grey); font-weight: 600; margin-bottom: 6px; }
+    .plano-tipo {
+      display: inline-block;
+      font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--neon);
+      background: rgba(0,194,255,0.1); border: 1px solid rgba(0,194,255,0.22);
+      padding: 3px 12px; border-radius: 100px; margin-bottom: 24px;
+    }
+ 
+    .plano-sep { height: 1px; background: var(--card-b); margin: 18px 0; }
+    .plano-feats { list-style: none; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .plano-feats li {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 14px; color: var(--grey); font-weight: 500;
+    }
+    .plano-feats li .ck {
+      width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--blue), var(--electric));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 900; color: #fff;
+    }
+ 
+    .plano-btn {
+      margin-top: 26px; display: block; text-align: center;
+      text-decoration: none; padding: 14px; border-radius: 6px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn-ghost {
+      border: 2px solid rgba(255,255,255,0.18); color: #fff;
+    }
+    .btn-ghost:hover { border-color: var(--blue); background: rgba(26,26,255,0.1); }
+    .btn-solid {
+      background: linear-gradient(135deg, var(--blue), var(--electric));
+      color: #fff; box-shadow: 0 5px 22px rgba(26,26,255,0.4);
+    }
+    .btn-solid:hover { transform: translateY(-2px); box-shadow: 0 9px 30px rgba(26,26,255,0.58); }
+ 
+    /* ══════════════════════════════════════
+       ESTRUTURA
+    ══════════════════════════════════════ */
+    #estrutura { background: var(--dark); }
+ 
+    .estru-intro { max-width: 600px; margin-bottom: 52px; }
+    .estru-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      grid-template-rows: auto auto;
+      gap: 16px;
+    }
+    .estru-card {
+      border-radius: 12px;
+      background: var(--card); border: 1px solid var(--card-b);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 36px 24px; min-height: 180px; gap: 14px;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+      position: relative; overflow: hidden;
+    }
+    .estru-card::before {
+      content: ''; position: absolute;
+      width: 120px; height: 120px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(26,26,255,0.18) 0%, transparent 70%);
+      top: -20px; right: -20px;
+    }
+    .estru-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(26,26,255,0.4);
+      box-shadow: 0 14px 44px rgba(26,26,255,0.2);
+    }
+    .estru-card.span2 { grid-column: span 2; }
+    .estru-card .e-icon { font-size: 46px; position: relative; z-index: 1; }
+    .estru-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px; font-weight: 800; letter-spacing: .5px;
+      position: relative; z-index: 1;
+    }
+    .estru-card p { font-size: 13px; color: var(--grey); position: relative; z-index: 1; line-height: 1.5; }
+ 
+    /* ══════════════════════════════════════
+       LOCALIZAÇÃO
+    ══════════════════════════════════════ */
+    #localizacao { background: var(--dark2); }
+ 
+    .local-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .local-cards { display: flex; flex-direction: column; gap: 18px; margin-top: 36px; }
+    .local-item {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 22px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--card-b);
+    }
+    .local-ico {
+      width: 46px; height: 46px; flex-shrink: 0; border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--electric));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; box-shadow: 0 4px 14px rgba(26,26,255,0.38);
+    }
+    .local-item h4 { font-size: 14px; font-weight: 800; margin-bottom: 4px; letter-spacing: .3px; }
+    .local-item p { font-size: 14px; color: var(--grey); line-height: 1.6; }
+ 
+    .map-box {
+      width: 100%; aspect-ratio: 4/3; border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(26,26,255,0.3);
+      box-shadow: 0 20px 60px rgba(26,26,255,0.18);
+    }
+    .map-box iframe { width: 100%; height: 100%; border: none; display: block; }
+    .map-fallback {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, rgba(26,26,255,0.18), rgba(0,194,255,0.07));
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 12px;
+    }
+    .map-fallback .pin { font-size: 64px; }
+    .map-fallback h3 {
+      font-family: 'Bebas Neue', cursive; font-size: 26px;
+      letter-spacing: 2px; color: var(--neon);
+    }
+    .map-fallback p { font-size: 14px; color: var(--grey); text-align: center; }
+    .map-fallback a {
+      margin-top: 8px;
+      background: linear-gradient(135deg, var(--blue), var(--electric));
+      color: #fff; text-decoration: none;
+      padding: 12px 24px; border-radius: 5px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+    }
+ 
+    /* ══════════════════════════════════════
+       CTA BANNER
+    ══════════════════════════════════════ */
+    #cta {
+      padding: 80px 6%;
+      background: linear-gradient(135deg, rgba(26,26,255,0.18) 0%, rgba(0,194,255,0.07) 100%);
+      border-top: 1px solid rgba(26,26,255,0.2);
+      border-bottom: 1px solid rgba(26,26,255,0.2);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    #cta::before {
+      content: ''; position: absolute;
+      top: -100px; left: -100px; width: 380px; height: 380px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(26,26,255,0.15) 0%, transparent 70%);
+    }
+    #cta::after {
+      content: ''; position: absolute;
+      bottom: -100px; right: -100px; width: 380px; height: 380px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,194,255,0.1) 0%, transparent 70%);
+    }
+    #cta .sec-title { font-size: clamp(38px,6vw,82px); position: relative; z-index: 1; }
+    #cta .sec-sub { margin: 0 auto 40px; text-align: center; position: relative; z-index: 1; }
+    #cta .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+ 
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    footer {
+      background: #020209;
+      padding: 64px 6% 28px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .logo { margin-bottom: 16px; }
+    .footer-brand p { font-size: 14px; color: var(--grey); line-height: 1.7; margin-bottom: 24px; }
+    .socials { display: flex; gap: 10px; }
+    .soc {
+      width: 38px; height: 38px; border-radius: 8px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; text-decoration: none;
+      transition: background .2s, border-color .2s;
+    }
+    .soc:hover { background: rgba(26,26,255,0.3); border-color: var(--blue); }
+ 
+    .fc h5 {
+      font-size: 11px; font-weight: 800; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--neon); margin-bottom: 20px;
+    }
+    .fc ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .fc a { text-decoration: none; font-size: 14px; color: var(--grey); transition: color .2s; }
+    .fc a:hover { color: #fff; }
+ 
+    .footer-bottom {
+      padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.05);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; color: var(--grey);
+    }
+    .footer-bottom a { color: var(--neon); text-decoration: none; }
+ 
+    /* ══════════════════════════════════════
+       WHATSAPP FLOAT
+    ══════════════════════════════════════ */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 990;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25d366;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 28px;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,0.6); }
+    .wa-float::after {
+      content: ''; position: absolute;
+      width: 58px; height: 58px; border-radius: 50%;
+      border: 2px solid #25d366; opacity: .5;
+      animation: wapulse 2.5s ease-out infinite;
+    }
+    @keyframes wapulse { 0%{transform:scale(1);opacity:.5} 100%{transform:scale(1.8);opacity:0} }
+ 
+    /* ══════════════════════════════════════
+       SCROLL REVEAL
+    ══════════════════════════════════════ */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s, transform .65s; }
+    .reveal.on { opacity: 1; transform: translateY(0); }
+    .reveal:nth-child(2) { transition-delay: .1s; }
+    .reveal:nth-child(3) { transition-delay: .2s; }
+    .reveal:nth-child(4) { transition-delay: .3s; }
+    .reveal:nth-child(5) { transition-delay: .4s; }
+ 
+    /* ══════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .planos-row, .planos-row-2 { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .estru-grid { grid-template-columns: 1fr 1fr; }
+      .estru-card.span2 { grid-column: span 2; }
+      .hor-cards { grid-template-columns: 1fr; }
+    }
+ 
+    @media (max-width: 768px) {
+      .nav-links, .nav-btn { display: none; }
+      .hamburger { display: flex; }
+      .sobre-grid, .local-grid { grid-template-columns: 1fr; }
+      .hor-cards { grid-template-columns: 1fr; }
+      .planos-row, .planos-row-2 { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      .estru-grid { grid-template-columns: 1fr; }
+      .estru-card.span2 { grid-column: span 1; }
+      .hero-stats { gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+ 
+<!-- ════════════ NAVBAR ════════════ -->
+<nav>
+  <a href="#hero" class="logo">
+    <div class="logo-circle">INF</div>
+    <div class="logo-text">INFINITTY <span>ACADEMIA</span></div>
+  </a>
+ 
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#horarios">Horários</a></li>
+    <li><a href="#planos">Planos</a></li>
+    <li><a href="#estrutura">Estrutura</a></li>
+    <li><a href="#localizacao">Localização</a></li>
+  </ul>
+ 
+  <a href="https://wa.me/5586999786876" class="nav-btn" target="_blank">Fale Conosco</a>
+ 
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+ 
+<!-- Mobile Menu -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" id="mobClose">✕</button>
+  <a href="#sobre" class="mob-link">Sobre</a>
+  <a href="#horarios" class="mob-link">Horários</a>
+  <a href="#planos" class="mob-link">Planos</a>
+  <a href="#estrutura" class="mob-link">Estrutura</a>
+  <a href="#localizacao" class="mob-link">Localização</a>
+  <a href="https://wa.me/5586999786876" target="_blank" style="color:var(--neon)">WhatsApp</a>
+</div>
+ 
+<!-- ════════════ HERO ════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+ 
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Academia em Bela Vista 1 – Tocantins
+    </div>
+ 
+    <h1>
+      <span class="h1-white">SUPERE</span>
+      <span class="h1-white">SEUS</span>
+      <span class="h1-blue">LIMITES</span>
+    </h1>
+ 
+    <p>
+      Na Infinitty Academia, você encontra estrutura completa, profissionais qualificados e planos acessíveis para alcançar seus objetivos de forma saudável.
+    </p>
+ 
+    <div class="hero-btns">
+      <a href="#planos" class="btn-primary">Ver Planos ↓</a>
+      <a href="https://wa.me/5586999786876" class="btn-secondary" target="_blank">📲 Fale pelo WhatsApp</a>
+    </div>
+ 
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">6x</span>
+        <span class="stat-lbl">Por semana</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">6+</span>
+        <span class="stat-lbl">Planos disponíveis</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">17h</span>
+        <span class="stat-lbl">Abertura diária</span>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<hr class="divider" />
+ 
+<!-- ════════════ SOBRE ════════════ -->
+<section id="sobre">
+  <div class="sobre-grid">
+    <div class="sobre-text">
+      <p class="sec-label">Quem somos</p>
+      <h2 class="sec-title">A ACADEMIA CERTA PRA VOCÊ</h2>
+      <p class="sec-sub">
+        A Infinitty Academia foi criada para quem leva o treino a sério. Localizada em frente à Praça do Bela Vista 1, oferecemos um ambiente moderno, motivador e acessível para todos os perfis.
+      </p>
+ 
+      <div class="features">
+        <div class="feat-item reveal">
+          <div class="feat-icon">🏋️</div>
+          <div class="feat-info">
+            <h4>Equipamentos Completos</h4>
+            <p>Aparelhos modernos para musculação, cardio e treinos funcionais.</p>
+          </div>
+        </div>
+        <div class="feat-item reveal">
+          <div class="feat-icon">👨‍🏫</div>
+          <div class="feat-info">
+            <h4>Profissionais Qualificados</h4>
+            <p>Instrutores prontos para montar seu treino e acompanhar sua evolução.</p>
+          </div>
+        </div>
+        <div class="feat-item reveal">
+          <div class="feat-icon">💙</div>
+          <div class="feat-info">
+            <h4>Ambiente Motivador</h4>
+            <p>Comunidade unida e espaço pensado para te manter focado nos seus objetivos.</p>
+          </div>
+        </div>
+        <div class="feat-item reveal">
+          <div class="feat-icon">💰</div>
+          <div class="feat-info">
+            <h4>Planos Acessíveis</h4>
+            <p>Mensalidades a partir de R$20 para caber no seu bolso sem abrir mão da qualidade.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="sobre-visual">
+      <div class="visual-card reveal">
+        <div class="big">∞</div>
+        <p>Infinitas possibilidades para o seu treino</p>
+      </div>
+      <div class="visual-mini">
+        <div class="mini-card reveal">
+          <div class="n">5h30</div>
+          <p>Abre seg-sex</p>
+        </div>
+        <div class="mini-card reveal">
+          <div class="n">R$20</div>
+          <p>Plano diária</p>
+        </div>
+        <div class="mini-card reveal">
+          <div class="n">6</div>
+          <p>Dias de treino</p>
+        </div>
+        <div class="mini-card reveal">
+          <div class="n">100%</div>
+          <p>Comprometidos</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<hr class="divider" />
+ 
+<!-- ════════════ HORÁRIOS ════════════ -->
+<section id="horarios">
+  <div class="horarios-header">
+    <p class="sec-label">Funcionamento</p>
+    <h2 class="sec-title">HORÁRIO DE<br>FUNCIONAMENTO</h2>
+    <p class="sec-sub">Abertos quase todos os dias da semana para você não perder nenhum treino.</p>
+  </div>
+ 
+  <div class="hor-cards">
+    <div class="hor-card reveal">
+      <div class="hor-icon">⏰</div>
+      <div class="hor-day">Segunda à Sexta</div>
+      <div class="hor-time">05h30 às 23h</div>
+      <div class="hor-note">17h30 de funcionamento</div>
+    </div>
+    <div class="hor-card reveal">
+      <div class="hor-icon">⏰</div>
+      <div class="hor-day">Sábado</div>
+      <div class="hor-time">07h às 11h<br>14h às 18h</div>
+      <div class="hor-note">Dois períodos disponíveis</div>
+    </div>
+    <div class="hor-card reveal">
+      <div class="hor-icon">⏰</div>
+      <div class="hor-day">Domingo</div>
+      <div class="hor-time">09h às 13h</div>
+      <div class="hor-note">Para não perder o ritmo</div>
+    </div>
+  </div>
+</section>
+ 
+<hr class="divider" />
+ 
+<!-- ════════════ PLANOS ════════════ -->
+<section id="planos">
+  <div class="planos-header">
+    <p class="sec-label">Nossos Planos</p>
+    <h2 class="sec-title">CONHEÇA NOSSOS<br>PLANOS</h2>
+    <p class="sec-sub">Escolha o plano ideal para você. Todos individuais e com acesso completo à academia.</p>
+  </div>
+ 
+  <!-- Row 1 -->
+  <div class="planos-row">
+    <div class="plano reveal">
+      <div class="plano-name">Mensalidade</div>
+      <div class="plano-price">
+        <span class="p-cifra">R$</span>
+        <span class="p-valor">110</span>
+        <span class="p-dec">,00</span>
+      </div>
+      <div class="plano-period">por mês</div>
+      <div class="plano-tipo">Individual</div>
+      <div class="plano-sep"></div>
+      <ul class="plano-feats">
+        <li><span class="ck">✓</span> Acesso completo à academia</li>
+        <li><span class="ck">✓</span> Todos os equipamentos</li>
+        <li><span class="ck">✓</span> Acompanhamento de treino</li>
+        <li><span class="ck">✓</span> Seg-Sex + Sáb + Dom</li>
+      </ul>
+      <a href="https://wa.me/5586999786876?text=Olá! Tenho interesse no Plano Mensal de R$110." class="plano-btn btn-ghost" target="_blank">Quero este plano</a>
+    </div>
+ 
+    <div class="plano featured reveal">
+      <div class="plano-badge">Popular</div>
+      <div class="plano-name">Anual Recorrência</div>
+      <div class="plano-price">
+        <span class="p-cifra">R$</span>
+        <span class="p-valor">95</span>
+        <span class="p-dec">,00</span>
+      </div>
+      <div class="plano-period">por mês · cobrado mensalmente</div>
+      <div class="plano-tipo">Individual</div>
+      <div class="plano-sep"></div>
+      <ul class="plano-feats">
+        <li><span class="ck">✓</span> Acesso completo à academia</li>
+        <li><span class="ck">✓</span> Todos os equipamentos</li>
+        <li><span class="ck">✓</span> Acompanhamento de treino</li>
+        <li><span class="ck">✓</span> Seg-Sex + Sáb + Dom</li>
+        <li><span class="ck">✓</span> Melhor custo-benefício</li>
+      </ul>
+      <a href="https://wa.me/5586999786876?text=Olá! Tenho interesse no Plano Anual Recorrência de R$95/mês." class="plano-btn btn-solid" target="_blank">Quero este plano</a>
+    </div>
+ 
+    <div class="plano reveal">
+      <div class="plano-name">3x Semana</div>
+      <div class="plano-price">
+        <span class="p-cifra">R$</span>
+        <span class="p-valor">90</span>
+        <span class="p-dec">,00</span>
+      </div>
+      <div class="plano-period">por mês</div>
+      <div class="plano-tipo">Individual</div>
+      <div class="plano-sep"></div>
+      <ul class="plano-feats">
+        <li><span class="ck">✓</span> Acesso 3x por semana</li>
+        <li><span class="ck">✓</span> Todos os equipamentos</li>
+        <li><span class="ck">✓</span> Acompanhamento de treino</li>
+        <li><span class="ck">✓</span> Ideal para quem tem agenda apertada</li>
+      </ul>
+      <a href="https://wa.me/5586999786876?text=Olá! Tenho interesse no Plano 3x Semana de R$90." class="plano-btn btn-ghost" target="_blank">Quero este plano</a>
+    </div>
+  </div>
+ 
+  <!-- Row 2 -->
+  <div class="planos-row planos-row-2">
+    <div class="plano reveal">
+      <div class="plano-name">Plano 15 Dias</div>
+      <div class="plano-price">
+        <span class="p-cifra">R$</span>
+        <span class="p-valor">80</span>
+        <span class="p-dec">,00</span>
+      </div>
+      <div class="plano-period">quinzenal</div>
+      <div class="plano-tipo">Individual</div>
+      <div class="plano-sep"></div>
+      <ul class="plano-feats">
+        <li><span class="ck">✓</span> Acesso por 15 dias corridos</li>
+        <li><span class="ck">✓</span> Todos os equipamentos</li>
+        <li><span class="ck">✓</span> Ideal para experimentar</li>
+      </ul>
+      <a href="https://wa.me/5586999786876?text=Olá! Tenho interesse no Plano 15 Dias de R$80." class="plano-btn btn-ghost" target="_blank">Quero este plano</a>
+    </div>
+ 
+    <div class="plano reveal">
+      <div class="plano-name">Desconto Policial</div>
+      <div class="plano-price">
+        <span class="p-cifra">R$</span>
+        <span class="p-valor">100</span>
+        <span class="p-dec">,00</span>
+      </div>
+      <div class="plano-period">por mês · exclusivo para policiais</div>
+      <div class="plano-tipo">Individual</div>
+      <div class="plano-sep"></div>
+      <ul class="plano-feats">
+        <li><span class="ck">✓</span> Acesso completo à academia</li>
+        <li><span class="ck">✓</span> Todos os equipamentos</li>
+        <li><span class="ck">✓</span> Desconto especial para servidores</li>
+      </ul>
+      <a href="https://wa.me/5586999786876?text=Olá! Sou policial e tenho interesse no plano com desconto de R$100." class="plano-btn btn-ghost" target="_blank">Quero este plano</a>
+    </div>
+ 
+    <div class="plano reveal">
+      <div class="plano-name">Diária</div>
+      <div class="plano-price">
+        <span class="p-cifra">R$</span>
+        <span class="p-valor">20</span>
+        <span class="p-dec">,00</span>
+      </div>
+      <div class="plano-period">por dia</div>
+      <div class="plano-tipo">Individual</div>
+      <div class="plano-sep"></div>
+      <ul class="plano-feats">
+        <li><span class="ck">✓</span> Acesso por 1 dia</li>
+        <li><span class="ck">✓</span> Todos os equipamentos</li>
+        <li><span class="ck">✓</span> Sem compromisso</li>
+      </ul>
+      <a href="https://wa.me/5586999786876?text=Olá! Tenho interesse na Diária de R$20." class="plano-btn btn-ghost" target="_blank">Quero este plano</a>
+    </div>
+  </div>
+</section>
+ 
+<hr class="divider" />
+ 
+<!-- ════════════ ESTRUTURA ════════════ -->
+<section id="estrutura">
+  <div class="estru-intro">
+    <p class="sec-label">Nossa Estrutura</p>
+    <h2 class="sec-title">TUDO QUE VOCÊ<br>PRECISA</h2>
+    <p class="sec-sub">Espaço equipado e preparado para o melhor desempenho no seu treino.</p>
+  </div>
+ 
+  <div class="estru-grid">
+    <div class="estru-card span2 reveal" style="background:linear-gradient(135deg,rgba(26,26,255,0.18),rgba(0,194,255,0.07));border-color:rgba(26,26,255,0.3);">
+      <div class="e-icon">🏋️‍♂️</div>
+      <h3>Musculação Completa</h3>
+      <p>Máquinas e pesos livres para todos os grupos musculares. Equipamentos modernos e bem conservados.</p>
+    </div>
+    <div class="estru-card reveal">
+      <div class="e-icon">🏃</div>
+      <h3>Cardio</h3>
+      <p>Esteiras e bicicletas para complementar seu treino.</p>
+    </div>
+    <div class="estru-card reveal">
+      <div class="e-icon">💪</div>
+      <h3>Funcional</h3>
+      <p>Espaço dedicado para treinos funcionais e CrossFit.</p>
+    </div>
+    <div class="estru-card reveal">
+      <div class="e-icon">🚿</div>
+      <h3>Vestiários</h3>
+      <p>Estrutura completa de vestiário para homens e mulheres.</p>
+    </div>
+    <div class="estru-card reveal">
+      <div class="e-icon">❄️</div>
+      <h3>Climatizado</h3>
+      <p>Ambiente climatizado para maior conforto nos treinos.</p>
+    </div>
+    <div class="estru-card reveal">
+      <div class="e-icon">📍</div>
+      <h3>Localização</h3>
+      <p>Em frente à praça, de fácil acesso e com estacionamento.</p>
+    </div>
+  </div>
+</section>
+ 
+<hr class="divider" />
+ 
+<!-- ════════════ LOCALIZAÇÃO ════════════ -->
+<section id="localizacao">
+  <div class="local-grid">
+    <div>
+      <p class="sec-label">Onde Estamos</p>
+      <h2 class="sec-title">ONDE<br>ESTAMOS?</h2>
+      <p class="sec-sub">Venha nos fazer uma visita e conferir nossa academia!</p>
+ 
+      <div class="local-cards">
+        <div class="local-item reveal">
+          <div class="local-ico">📍</div>
+          <div>
+            <h4>Endereço</h4>
+            <p>Quadra 30 Casa 05 – Bela Vista 1<br>Em frente à Praça Principal</p>
+          </div>
+        </div>
+        <div class="local-item reveal">
+          <div class="local-ico">📞</div>
+          <div>
+            <h4>Telefone / WhatsApp</h4>
+            <p>(86) 99978-6876</p>
+          </div>
+        </div>
+        <div class="local-item reveal">
+          <div class="local-ico">📸</div>
+          <div>
+            <h4>Instagram</h4>
+            <p>@infinitty_academia</p>
+          </div>
+        </div>
+        <div class="local-item reveal">
+          <div class="local-ico">🕐</div>
+          <div>
+            <h4>Horário de Pico</h4>
+            <p>Seg-Sex: 05h30–23h | Sáb: 07h–11h e 14h–18h | Dom: 09h–13h</p>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="map-box">
+      <!-- Troque pela URL embed do Google Maps com o endereço real -->
+      <div class="map-fallback">
+        <div class="pin">📍</div>
+        <h3>INFINITTY ACADEMIA</h3>
+        <p>Q30 Casa 05 – Bela Vista 1<br>Em frente à Praça Principal</p>
+        <a href="https://maps.google.com/?q=Quadra+30+Casa+05+Bela+Vista+1" target="_blank">Abrir no Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<hr class="divider" />
+ 
+<!-- ════════════ CTA ════════════ -->
+<section id="cta">
+  <p class="sec-label">Comece agora</p>
+  <h2 class="sec-title">VEM TREINAR<br>COM A GENTE!</h2>
+  <p class="sec-sub">Descubra como alcançar seus objetivos de forma saudável. Entre em contato agora e venha nos visitar.</p>
+  <div class="cta-btns">
+    <a href="#planos" class="btn-primary">Ver Planos ↑</a>
+    <a href="https://wa.me/5586999786876?text=Olá! Gostaria de saber mais sobre a Infinitty Academia." class="btn-secondary" target="_blank">📲 WhatsApp</a>
+  </div>
+</section>
+ 
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#hero" class="logo">
+        <div class="logo-circle">INF</div>
+        <div class="logo-text">INFINITTY <span>ACADEMIA</span></div>
+      </a>
+      <p>Academia completa em Bela Vista 1. Venha treinar com a gente e descubra como alcançar seus objetivos de forma saudável.</p>
+      <div class="socials">
+        <a href="https://instagram.com/infinitty_academia" class="soc" target="_blank" title="Instagram">📸</a>
+        <a href="https://wa.me/5586999786876" class="soc" target="_blank" title="WhatsApp">💬</a>
+      </div>
+    </div>
+ 
+    <div class="fc">
+      <h5>Navegação</h5>
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#horarios">Horários</a></li>
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#estrutura">Estrutura</a></li>
+        <li><a href="#localizacao">Localização</a></li>
+      </ul>
+    </div>
+ 
+    <div class="fc">
+      <h5>Planos</h5>
+      <ul>
+        <li><a href="#planos">Mensal – R$110</a></li>
+        <li><a href="#planos">Anual – R$95/mês</a></li>
+        <li><a href="#planos">3x Semana – R$90</a></li>
+        <li><a href="#planos">15 Dias – R$80</a></li>
+        <li><a href="#planos">Policial – R$100</a></li>
+        <li><a href="#planos">Diária – R$20</a></li>
+      </ul>
+    </div>
+ 
+    <div class="fc">
+      <h5>Contato</h5>
+      <ul>
+        <li><a href="tel:+5586999786876">(86) 99978-6876</a></li>
+        <li><a href="https://wa.me/5586999786876" target="_blank">WhatsApp</a></li>
+        <li><a href="https://instagram.com/infinitty_academia" target="_blank">@infinitty_academia</a></li>
+        <li><a href="#">Q30 Casa 05, Bela Vista 1</a></li>
+      </ul>
+    </div>
+  </div>
+ 
+  <div class="footer-bottom">
+    <p>© 2025 Infinitty Academia. Todos os direitos reservados.</p>
+    <p>Desenvolvido com 💙 para a <a href="#">Infinitty Academia</a></p>
+  </div>
+</footer>
+ 
+<!-- WhatsApp Float -->
+<a href="https://wa.me/5586999786876?text=Olá! Gostaria de saber mais sobre a Infinitty Academia." class="wa-float" target="_blank" title="Fale pelo WhatsApp">💬</a>
+ 
+<!-- ════════════ JS ════════════ -->
+<script>
+  // ── Hamburger / Mobile Menu ──
+  const ham = document.getElementById('hamburger');
+  const mob = document.getElementById('mobMenu');
+  const cls = document.getElementById('mobClose');
+  const mLinks = document.querySelectorAll('.mob-link');
+ 
+  ham.addEventListener('click', () => mob.classList.add('open'));
+  cls.addEventListener('click', () => mob.classList.remove('open'));
+  mLinks.forEach(l => l.addEventListener('click', () => mob.classList.remove('open')));
+ 
+  // ── Scroll Reveal ──
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => obs.observe(r));
+ 
+  // ── Navbar scroll opacity ──
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(4,4,15,0.97)';
+    } else {
+      nav.style.background = 'rgba(4,4,15,0.88)';
+    }
+  });
+</script>
+</body>
+</html>
+ 
